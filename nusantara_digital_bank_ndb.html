@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Digital Bank (NDB) — Internet Banking</title>
+    <!-- Tailwind CSS CDN untuk desain modern, bersih, dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ndb: {
+                            navy: '#0B1F3A',
+                            navyLight: '#132E53',
+                            teal: '#0D9488',
+                            tealDark: '#0F766E',
+                            emerald: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- ========================================== -->
+    <!-- 1. HALAMAN LOGIN (AUTH PORTAL)             -->
+    <!-- ========================================== -->
+    <section id="login-screen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-ndb-navy via-[#0F2A4D] to-slate-900 relative overflow-hidden">
+        <!-- Aksen latar belakang halus -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative w-full max-w-md">
+            <!-- Header Logo Bank -->
+            <div class="flex flex-col items-center text-center mb-8">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center shadow-xl shadow-teal-900/40 mb-4 border border-white/20">
+                    <span class="text-white font-extrabold text-xl tracking-tight">NDB</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                    Nusantara Digital Bank
+                </h1>
+                <p class="text-slate-300 text-sm mt-1">
+                    Portal Internet Banking Pribadi
+                </p>
+            </div>
+
+            <!-- Kartu Login Putih Bersih -->
+            <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-ndb-navy">Selamat Datang</h2>
+                    <p class="text-slate-500 text-sm mt-1">
+                        Silakan masuk menggunakan ID Pengguna dan kata sandi Anda.
+                    </p>
+                </div>
+
+                <!-- Form Login -->
+                <form id="login-form" class="space-y-4" autocomplete="off">
+                    <!-- ID Pengguna / Email -->
+                    <div>
+                        <label for="user-id-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            ID Pengguna / Email
+                        </label>
+                        <input
+                            type="text"
+                            id="user-id-input"
+                            value="nasabah01"
+                            placeholder="Contoh: nasabah01"
+                            required
+                            class="w-full bg-slate-50 border border-slate-300 focus:border-ndb-teal focus:bg-white focus:ring-2 focus:ring-ndb-teal/20 rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 outline-none transition-all text-sm"
+                        />
+                    </div>
+
+                    <!-- Kata Sandi -->
+                    <div>
+                        <label for="password-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Kata Sandi
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="password-input"
+                                placeholder="Masukkan kata sandi Anda"
+                                required
+                                class="w-full bg-slate-50 border border-slate-300 focus:border-ndb-teal focus:bg-white focus:ring-2 focus:ring-ndb-teal/20 rounded-xl px-4 py-3 pr-12 text-slate-800 placeholder-slate-400 outline-none transition-all text-sm"
+                            />
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                aria-label="Tampilkan atau sembunyikan kata sandi"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-ndb-navy rounded-lg transition-colors"
+                            >
+                                <!-- Ikon Mata Terbuka -->
+                                <svg id="eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <!-- Ikon Mata Tertutup -->
+                                <svg id="eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pesan Error Login Standar -->
+                    <div id="login-error" class="hidden flex items-start gap-2.5 bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm rounded-xl px-4 py-3">
+                        <svg class="w-5 h-5 shrink-0 mt-0.5 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="login-error-text">ID Pengguna atau kata sandi tidak sesuai. Silakan periksa kembali dan coba lagi.</span>
+                    </div>
+
+                    <!-- Tombol Masuk -->
+                    <button
+                        type="submit"
+                        id="login-btn"
+                        class="w-full bg-ndb-navy hover:bg-ndb-navyLight active:scale-[0.99] text-white font-semibold py-3.5 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2 mt-2"
+                    >
+                        <span>Masuk</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Info Keamanan Singkat -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+                    <svg class="w-4 h-4 text-ndb-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span>Pastikan Anda mengakses layanan hanya melalui alamat resmi.</span>
+                </div>
+            </div>
+
+            <!-- Footer Disclaimer Transparan -->
+            <p class="text-center text-xs text-slate-400 mt-6">
+                Simulasi antarmuka edukasi — bukan layanan perbankan resmi.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. DASHBOARD PERBANKAN                     -->
+    <!-- ========================================== -->
+    <div id="dashboard-screen" class="hidden min-h-screen flex flex-col bg-slate-50">
+        <!-- Top Navigation Bar -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center shadow-sm">
+                        <span class="text-white font-extrabold text-xs">NDB</span>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-bold text-ndb-navy text-sm sm:text-base">Nusantara Digital Bank</div>
+                        <div class="text-[11px] text-slate-500 hidden sm:block">Internet Banking Pribadi</div>
+                    </div>
+                </div>
+
+                <!-- Profil & Logout -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="text-right hidden sm:block">
+                        <div id="nav-user-id" class="text-sm font-semibold text-ndb-navy">nasabah01</div>
+                        <div class="text-[11px] text-emerald-600 font-medium">Sesi Aktif</div>
+                    </div>
+                    <button
+                        id="logout-btn"
+                        class="px-3.5 py-2 rounded-xl border border-slate-300 hover:border-red-300 hover:bg-red-50 text-slate-700 hover:text-red-700 text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Konten Utama Dashboard -->
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+            <!-- Greeting Singkat -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-ndb-navy">
+                        Halo, <span id="greeting-user">nasabah01</span>
+                    </h1>
+                    <p class="text-sm text-slate-500">Kelola saldo dan transaksi rekening Anda dengan mudah.</p>
+                </div>
+                <div id="current-date" class="text-xs font-medium text-slate-500"></div>
+            </div>
+
+            <!-- Kartu Saldo Utama -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ndb-navy via-[#102A4C] to-teal-900 text-white p-6 sm:p-8 shadow-xl">
+                <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-teal-400/15 blur-2xl pointer-events-none"></div>
+                <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-teal-300 text-xs font-semibold uppercase tracking-wider mb-1">
+                            <span>Tabungan Utama</span>
+                            <span class="w-1 h-1 rounded-full bg-teal-300"></span>
+                            <span>IDR</span>
+                        </div>
+                        <p class="text-slate-300 text-xs sm:text-sm mb-3">No. Rekening: <span class="font-mono tracking-wider text-white">8812 •••• 4901</span></p>
+
+                        <div class="flex items-center gap-3">
+                            <div id="balance-display" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                                Rp500.000
+                            </div>
+                            <button
+                                id="toggle-balance-btn"
+                                aria-label="Tampilkan atau sembunyikan saldo"
+                                class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                            >
+                                <svg id="bal-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <svg id="bal-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-medium text-slate-100">
+                            Status: Aktif
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifikasi Transaksi -->
+            <div id="tx-alert" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border flex items-center gap-2.5">
+                <span id="tx-alert-text"></span>
+            </div>
+
+            <!-- Panel Transaksi Cepat (Setor & Tarik Tunai) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Setor Tunai -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-ndb-navy">Setor Tunai</h2>
+                            <p class="text-xs text-slate-500">Tambah dana ke Tabungan Utama</p>
+                        </div>
+                    </div>
+                    <form id="deposit-form" class="space-y-3">
+                        <input
+                            type="number"
+                            id="deposit-amount"
+                            min="1"
+                            step="1"
+                            placeholder="Nominal (Rp)"
+                            required
+                            class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-600 focus:bg-white focus:ring-2 focus:ring-emerald-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
+                        />
+                        <input
+                            type="text"
+                            id="deposit-desc"
+                            placeholder="Keterangan (opsional)"
+                            class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-600 focus:bg-white focus:ring-2 focus:ring-emerald-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
+                        />
+                        <button
+                            type="submit"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition-all"
+                        >
+                            Proses Setor Tunai
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tarik Tunai -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-ndb-navy">Tarik Tunai</h2>
+                            <p class="text-xs text-slate-500">Penarikan dari saldo tersedia</p>
+                        </div>
+                    </div>
+                    <form id="withdraw-form" class="space-y-3">
+                        <input
+                            type="number"
+                            id="withdraw-amount"
+                            min="1"
+                            step="1"
+                            placeholder="Nominal (Rp)"
+                            required
+                            class="w-full bg-slate-50 border border-slate-300 focus:border-ndb-navy focus:bg-white focus:ring-2 focus:ring-ndb-navy/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
+                        />
+                        <input
+                            type="text"
+                            id="withdraw-desc"
+                            placeholder="Keterangan (opsional)"
+                            class="w-full bg-slate-50 border border-slate-300 focus:border-ndb-navy focus:bg-white focus:ring-2 focus:ring-ndb-navy/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
+                        />
+                        <button
+                            type="submit"
+                            class="w-full bg-ndb-navy hover:bg-ndb-navyLight active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition-all"
+                        >
+                            Proses Tarik Tunai
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Riwayat Transaksi -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="font-bold text-ndb-navy">Riwayat Transaksi</h2>
+                        <p class="text-xs text-slate-500">Mutasi rekening pada sesi saat ini</p>
+                    </div>
+                    <span id="tx-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+                        1 transaksi
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                                <th class="py-3 pr-4 font-semibold">Transaksi</th>
+                                <th class="py-3 px-4 font-semibold">Keterangan</th>
+                                <th class="py-3 px-4 font-semibold">Waktu</th>
+                                <th class="py-3 pl-4 font-semibold text-right">Nominal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-list" class="divide-y divide-slate-100 text-sm">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Dashboard -->
+        <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+            © 2026 Nusantara Digital Bank (NDB) • Simulasi antarmuka edukasi — bukan layanan perbankan resmi.
+        </footer>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. HALAMAN SESI BERAKHIR (LOGOUT)          -->
+    <!-- ========================================== -->
+    <section id="logout-screen" class="hidden flex-1 flex items-center justify-center p-4 bg-slate-50">
+        <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-xl p-8 text-center">
+            <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-ndb-navy mb-2">
+                Sesi Telah Berakhir
+            </h2>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                Anda telah berhasil keluar dari sesi <strong>Nusantara Digital Bank</strong>. Terima kasih telah menggunakan layanan kami.
+            </p>
+            <button
+                id="return-login-btn"
+                class="w-full bg-ndb-navy hover:bg-ndb-navyLight text-white font-semibold py-3 rounded-xl shadow-sm transition-all text-sm"
+            >
+                Kembali ke Halaman Login
+            </button>
+            <p class="text-xs text-slate-400 mt-6">
+                Simulasi antarmuka edukasi — bukan layanan perbankan resmi.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- LOGIKA APLIKASI (VANILLA JS + WEB CRYPTO)  -->
+    <!-- ========================================== -->
+    <script>
+        /**
+         * KONFIGURASI HASH KATA SANDI (SHA-256)
+         * --------------------------------------------------------------------
+         * Nilai hash default di bawah ini adalah SHA-256 dari: "saldoaman99"
+         *
+         * Cara mengganti kata sandi (untuk pengelola):
+         * 1. Buka DevTools Browser (tekan F12), masuk ke tab Console.
+         * 2. Jalankan perintah berikut dengan mengganti KATA_SANDI_BARU:
+         *    crypto.subtle.digest('SHA-256', new TextEncoder().encode('KATA_SANDI_BARU'))
+         *      .then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('')));
+         * 3. Salin hasil hash 64 karakter hex ke konstanta PASSWORD_HASH di bawah.
+         */
+        const PASSWORD_HASH = "01e5ad850e7fbbab3ee481107441d41bed0ff6f920d0ac5fafe613e7a5ae38a4";
+
+        // State Aplikasi
+        let currentUserId = "nasabah01";
+        let balance = 500000;
+        let isBalanceVisible = true;
+        let transactions = [];
+
+        // Referensi Elemen Layar
+        const loginScreen = document.getElementById('login-screen');
+        const dashboardScreen = document.getElementById('dashboard-screen');
+        const logoutScreen = document.getElementById('logout-screen');
+
+        // Referensi Login
+        const loginForm = document.getElementById('login-form');
+        const userIdInput = document.getElementById('user-id-input');
+        const passwordInput = document.getElementById('password-input');
+        const togglePasswordBtn = document.getElementById('toggle-password');
+        const eyeOpen = document.getElementById('eye-open');
+        const eyeClosed = document.getElementById('eye-closed');
+        const loginError = document.getElementById('login-error');
+
+        // Referensi Dashboard
+        const navUserId = document.getElementById('nav-user-id');
+        const greetingUser = document.getElementById('greeting-user');
+        const currentDateEl = document.getElementById('current-date');
+        const balanceDisplay = document.getElementById('balance-display');
+        const toggleBalanceBtn = document.getElementById('toggle-balance-btn');
+        const balEyeOpen = document.getElementById('bal-eye-open');
+        const balEyeClosed = document.getElementById('bal-eye-closed');
+        const txAlert = document.getElementById('tx-alert');
+        const txAlertText = document.getElementById('tx-alert-text');
+        const depositForm = document.getElementById('deposit-form');
+        const depositAmountInput = document.getElementById('deposit-amount');
+        const depositDescInput = document.getElementById('deposit-desc');
+        const withdrawForm = document.getElementById('withdraw-form');
+        const withdrawAmountInput = document.getElementById('withdraw-amount');
+        const withdrawDescInput = document.getElementById('withdraw-desc');
+        const transactionList = document.getElementById('transaction-list');
+        const txCountBadge = document.getElementById('tx-count-badge');
+        const logoutBtn = document.getElementById('logout-btn');
+        const returnLoginBtn = document.getElementById('return-login-btn');
+
+        /**
+         * Menghitung hash SHA-256 dari string menggunakan Web Crypto API.
+         */
+        async function sha256(text) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        /**
+         * Format angka ke mata uang Rupiah (contoh: Rp500.000).
+         */
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount).replace(/\s+/g, '');
+        }
+
+        /**
+         * Memperbarui tanggal saat ini pada dashboard.
+         */
+        function updateDateLabel() {
+            const now = new Date();
+            currentDateEl.textContent = now.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        /**
+         * Memperbarui tampilan saldo (terlihat atau tersembunyi).
+         */
+        function updateBalanceUI() {
+            balanceDisplay.textContent = isBalanceVisible ? formatRupiah(balance) : 'Rp••••••••';
+            balEyeOpen.classList.toggle('hidden', !isBalanceVisible);
+            balEyeClosed.classList.toggle('hidden', isBalanceVisible);
+        }
+
+        /**
+         * Menampilkan notifikasi transaksi inline.
+         */
+        function showTxAlert(message, type = 'success') {
+            txAlert.classList.remove(
+                'hidden',
+                'bg-emerald-50', 'border-emerald-200', 'text-emerald-800',
+                'bg-red-50', 'border-red-200', 'text-red-800'
+            );
+
+            if (type === 'success') {
+                txAlert.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+            } else {
+                txAlert.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+            }
+
+            txAlertText.textContent = message;
+        }
+
+        /**
+         * Merender tabel riwayat transaksi.
+         */
+        function renderTransactions() {
+            txCountBadge.textContent = `${transactions.length} transaksi`;
+            transactionList.innerHTML = transactions.map(tx => {
+                const isCredit = tx.kind === 'credit';
+                const amountClass = isCredit ? 'text-emerald-600' : 'text-red-600';
+                const sign = isCredit ? '+' : '-';
+
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-3.5 pr-4 font-semibold text-ndb-navy whitespace-nowrap">${tx.type}</td>
+                        <td class="py-3.5 px-4 text-slate-600">${tx.description}</td>
+                        <td class="py-3.5 px-4 text-slate-500 text-xs whitespace-nowrap">${tx.time}</td>
+                        <td class="py-3.5 pl-4 font-bold text-right whitespace-nowrap ${amountClass}">${sign}${formatRupiah(tx.amount)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Menginisialisasi ulang data sesi dashboard.
+         */
+        function resetSessionData() {
+            balance = 500000;
+            isBalanceVisible = true;
+            const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            transactions = [
+                {
+                    type: 'Saldo Awal',
+                    description: 'Saldo pembukaan Tabungan Utama',
+                    time: nowTime,
+                    amount: 500000,
+                    kind: 'credit'
+                }
+            ];
+            updateBalanceUI();
+            renderTransactions();
+            txAlert.classList.add('hidden');
+        }
+
+        // Event: Toggle tampilkan/sembunyikan kata sandi
+        togglePasswordBtn.addEventListener('click', () => {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            eyeOpen.classList.toggle('hidden', isHidden);
+            eyeClosed.classList.toggle('hidden', !isHidden);
+        });
+
+        // Event: Submit Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userIdVal = userIdInput.value.trim();
+            const passwordVal = passwordInput.value;
+
+            if (!userIdVal) {
+                loginError.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const inputHash = await sha256(passwordVal);
+                if (inputHash === PASSWORD_HASH) {
+                    currentUserId = userIdVal;
+                    navUserId.textContent = currentUserId;
+                    greetingUser.textContent = currentUserId;
+                    loginError.classList.add('hidden');
+                    passwordInput.value = '';
+                    updateDateLabel();
+                    resetSessionData();
+
+                    loginScreen.classList.add('hidden');
+                    dashboardScreen.classList.remove('hidden');
+                } else {
+                    loginError.classList.remove('hidden');
+                    passwordInput.select();
+                }
+            } catch (err) {
+                loginError.classList.remove('hidden');
+            }
+        });
+
+        // Event: Toggle tampilkan/sembunyikan saldo
+        toggleBalanceBtn.addEventListener('click', () => {
+            isBalanceVisible = !isBalanceVisible;
+            updateBalanceUI();
+        });
+
+        // Event: Setor Tunai
+        depositForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = Math.floor(Number(depositAmountInput.value));
+            const desc = depositDescInput.value.trim() || 'Setoran tunai ke rekening';
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                showTxAlert('Mohon masukkan nominal setoran yang valid.', 'error');
+                return;
+            }
+
+            balance += amount;
+            const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            transactions.unshift({
+                type: 'Setor Tunai',
+                description: desc,
+                time: timeStr,
+                amount,
+                kind: 'credit'
+            });
+
+            updateBalanceUI();
+            renderTransactions();
+            showTxAlert(`Setor tunai sebesar ${formatRupiah(amount)} berhasil diproses.`, 'success');
+            depositAmountInput.value = '';
+            depositDescInput.value = '';
+        });
+
+        // Event: Tarik Tunai
+        withdrawForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = Math.floor(Number(withdrawAmountInput.value));
+            const desc = withdrawDescInput.value.trim() || 'Penarikan tunai dari rekening';
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                showTxAlert('Mohon masukkan nominal penarikan yang valid.', 'error');
+                return;
+            }
+
+            if (amount > balance) {
+                showTxAlert(`Saldo tidak mencukupi. Saldo tersedia saat ini ${formatRupiah(balance)}.`, 'error');
+                return;
+            }
+
+            balance -= amount;
+            const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            transactions.unshift({
+                type: 'Tarik Tunai',
+                description: desc,
+                time: timeStr,
+                amount,
+                kind: 'debit'
+            });
+
+            updateBalanceUI();
+            renderTransactions();
+            showTxAlert(`Tarik tunai sebesar ${formatRupiah(amount)} berhasil diproses.`, 'success');
+            withdrawAmountInput.value = '';
+            withdrawDescInput.value = '';
+        });
+
+        // Event: Keluar (Logout)
+        logoutBtn.addEventListener('click', () => {
+            dashboardScreen.classList.add('hidden');
+            logoutScreen.classList.remove('hidden');
+        });
+
+        // Event: Kembali ke Login
+        returnLoginBtn.addEventListener('click', () => {
+            logoutScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            loginError.classList.add('hidden');
+            passwordInput.type = 'password';
+            eyeOpen.classList.remove('hidden');
+            eyeClosed.classList.add('hidden');
+            passwordInput.value = '';
+        });
+    </script>
+</body>
+</html>
